@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Connect - Student Portal</title>
+    <link rel="stylesheet" href="Stylelogin.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo-icon">✦</span>
+          <div>
+            <strong>Campus Connect</strong>
+            <p id="studentMeta" class="muted">Student Portal</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <nav class="tab-nav" aria-label="Student sections">
+            <button type="button" class="tab-btn active" data-tab="dashboard">
+              Dashboard
+            </button>
+            <button type="button" class="tab-btn" data-tab="submit">
+              Submit Concern
+            </button>
+            <button type="button" class="tab-btn" data-tab="track">
+              Track My Concerns
+            </button>
+            <button type="button" class="tab-btn" data-tab="responses">
+              View Responses
+            </button>
+          </nav>
+          <button id="logoutBtn" type="button" class="btn-secondary">
+            Log out
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <!-- 1. STUDENT DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <section class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Total submitted concerns</span>
+              <strong id="totalCount" class="stat-value">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Pending concerns</span>
+              <strong id="pendingCount" class="stat-value pending">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Resolved concerns</span>
+              <strong id="resolvedCount" class="stat-value resolved">0</strong>
+            </article>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recent submissions</h2>
+                <p class="subtitle">
+                  Latest concerns you have sent to administration
+                </p>
+              </div>
+              <button type="button" id="quickSubmitBtn" class="btn-inline">
+                + New concern
+              </button>
+            </div>
+            <ul id="recentList" class="submission-list"></ul>
+          </section>
+        </section>
+
+        <!-- 2. SUBMIT A CONCERN -->
+        <section id="tab-submit" class="tab-panel">
+          <form id="concernForm" class="card form-card">
+            <h2>Submit a concern</h2>
+            <p class="subtitle">
+              Provide details so administrators can review and act on your
+              report
+            </p>
+
+            <label for="title">Concern title</label>
+            <input
+              type="text"
+              id="title"
+              placeholder="e.g., Broken projector in Room 302"
+              required
+            />
+
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select category</option>
+              <option value="Facilities">Facilities</option>
+              <option value="Academics">Academics</option>
+              <option value="Wi-Fi / IT">Wi-Fi / IT</option>
+              <option value="Safety & Security">Safety &amp; Security</option>
+              <option value="Student Services">Student Services</option>
+            </select>
+
+            <label for="dateSubmitted">Date submitted</label>
+            <input type="date" id="dateSubmitted" required />
+
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              rows="4"
+              placeholder="Describe the location, time, and issue clearly"
+              required
+            ></textarea>
+
+            <label for="attachment">Optional image attachment</label>
+            <input type="file" id="attachment" accept="image/*" />
+            <div id="previewBox" class="preview-box hidden">
+              <img id="previewImg" alt="Attachment preview" />
+              <button type="button" id="clearAttachmentBtn" class="btn-link">
+                Remove image
+              </button>
+            </div>
+
+            <button type="submit">Submit concern</button>
+            <p id="concernMessage"></p>
+          </form>
+        </section>
+
+        <!-- 3. TRACK MY CONCERNS -->
+        <section id="tab-track" class="tab-panel">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Track my concerns</h2>
+                <p class="subtitle">
+                  Check complaint statuses and administrator feedback
+                </p>
+              </div>
+              <div class="filters">
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search title or ID..."
+                />
+                <select id="statusFilter" aria-label="Filter by status">
+                  <option value="all">All statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="In Review">In Review</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="trackList" class="track-grid"></div>
+          </section>
+        </section>
+
+        <!-- 4. VIEW RESPONSES -->
+        <section id="tab-responses" class="tab-panel">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Administrator responses</h2>
+                <p class="subtitle">
+                  Messages, actions taken, and resolution details
+                </p>
+              </div>
+            </div>
+            <div id="responsesList" class="responses-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Connect - Admin Portal</title>
+    <link rel="stylesheet" href="Stylelogin.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo-icon">✦</span>
+          <div>
+            <strong>Campus Connect</strong>
+            <p id="adminMeta" class="muted">Administrator Portal</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <nav class="tab-nav" aria-label="Admin sections">
+            <button type="button" class="tab-btn active" data-tab="dashboard">
+              Dashboard
+            </button>
+            <button type="button" class="tab-btn" data-tab="manage">
+              Manage Concerns
+            </button>
+            <button type="button" class="tab-btn" data-tab="reports">
+              Generate Reports
+            </button>
+          </nav>
+          <button id="logoutBtn" type="button" class="btn-secondary">
+            Log out
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <!-- 1. ADMIN DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <section class="stats-grid admin-stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Total complaints</span>
+              <strong id="adminTotalCount" class="stat-value">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Pending complaints</span>
+              <strong id="adminPendingCount" class="stat-value pending"
+                >0</strong
+              >
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">In-progress complaints</span>
+              <strong id="adminProgressCount" class="stat-value progress"
+                >0</strong
+              >
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Resolved complaints</span>
+              <strong id="adminResolvedCount" class="stat-value resolved"
+                >0</strong
+              >
+            </article>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recent student submissions</h2>
+                <p class="subtitle">
+                  Jump straight into reviewing, updating, or responding to
+                  reports
+                </p>
+              </div>
+              <button type="button" id="goManageBtn" class="btn-inline">
+                Manage all concerns
+              </button>
+            </div>
+            <ul id="adminRecentList" class="submission-list"></ul>
+          </section>
+        </section>
+
+        <!-- 2. MANAGE CONCERNS, 3. UPDATE STATUS, 4. RESPOND TO STUDENTS -->
+        <section id="tab-manage" class="tab-panel">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Manage concerns</h2>
+                <p class="subtitle">
+                  Search, inspect full details, update statuses, and respond to
+                  students
+                </p>
+              </div>
+              <div class="filters">
+                <input
+                  type="search"
+                  id="adminSearchInput"
+                  placeholder="Search ID, title, or student..."
+                />
+                <select
+                  id="adminCategoryFilter"
+                  aria-label="Filter by category"
+                >
+                  <option value="all">All categories</option>
+                  <option value="Facilities">Facilities</option>
+                  <option value="Academics">Academics</option>
+                  <option value="Wi-Fi / IT">Wi-Fi / IT</option>
+                  <option value="Safety & Security">
+                    Safety &amp; Security
+                  </option>
+                  <option value="Student Services">Student Services</option>
+                </select>
+                <select id="adminStatusFilter" aria-label="Filter by status">
+                  <option value="all">All statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-manage-layout">
+              <div id="adminConcernsList" class="track-grid"></div>
+
+              <aside id="reviewPanel" class="card admin-editor-card">
+                <h3>Complaint details &amp; response</h3>
+                <p id="editorPlaceholder" class="empty-state">
+                  Select a concern from the list to view details, change its
+                  status, or send a response.
+                </p>
+
+                <form id="adminResponseForm" class="hidden">
+                  <div id="selectedMeta" class="admin-detail-box"></div>
+
+                  <label for="statusSelect">Complaint status</label>
+                  <select id="statusSelect" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Rejected">Rejected</option>
+                  </select>
+
+                  <div id="rejectionGroup" class="hidden">
+                    <label for="rejectionReason">Rejection explanation</label>
+                    <textarea
+                      id="rejectionReason"
+                      rows="2"
+                      placeholder="Explain why this complaint was rejected"
+                    ></textarea>
+                  </div>
+
+                  <label for="adminMessageInput">Response to student</label>
+                  <textarea
+                    id="adminMessageInput"
+                    rows="3"
+                    placeholder="Write a clear response for the student"
+                    required
+                  ></textarea>
+
+                  <label for="adminExplanationInput">Explanation / notes</label>
+                  <textarea
+                    id="adminExplanationInput"
+                    rows="2"
+                    placeholder="Add context, findings, or policy notes"
+                  ></textarea>
+
+                  <label for="actionsTakenInput">Actions taken</label>
+                  <textarea
+                    id="actionsTakenInput"
+                    rows="2"
+                    placeholder="e.g., Dispatched IT technician, coordinated with department head"
+                  ></textarea>
+
+                  <button type="submit">Save update &amp; response</button>
+                  <p id="adminMessage"></p>
+                </form>
+              </aside>
+            </div>
+          </section>
+        </section>
+
+        <!-- 5. GENERATE REPORTS -->
+        <section id="tab-reports" class="tab-panel">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Complaint reports</h2>
+                <p class="subtitle">
+                  Filter records by date range and summarize resolved vs.
+                  pending complaints
+                </p>
+              </div>
+              <div class="filters">
+                <label class="sr-only" for="reportFromDate">From date</label>
+                <input type="date" id="reportFromDate" aria-label="From date" />
+                <label class="sr-only" for="reportToDate">To date</label>
+                <input type="date" id="reportToDate" aria-label="To date" />
+                <button type="button" id="clearDatesBtn" class="btn-inline">
+                  Reset dates
+                </button>
+                <button type="button" id="printReportBtn" class="btn-inline">
+                  Print / Save PDF
+                </button>
+              </div>
+            </div>
+
+            <section class="stats-grid report-summary-grid">
+              <article class="stat-card">
+                <span class="stat-label">Records in range</span>
+                <strong id="reportTotalCount" class="stat-value">0</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Pending complaints</span>
+                <strong id="reportPendingCount" class="stat-value pending"
+                  >0</strong
+                >
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Resolved complaints</span>
+                <strong id="reportResolvedCount" class="stat-value resolved"
+                  >0</strong
+                >
+              </article>
+            </section>
+
+            <div class="table-wrap">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Student</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Actions Taken</th>
+                  </tr>
+                </thead>
+                <tbody id="reportTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
